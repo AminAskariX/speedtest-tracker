@@ -1,6 +1,6 @@
 <header class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
     <div>
-        <h1 class="text-2xl font-bold tracking-tight text-gray-950 dark:text-white sm:text-3xl">{{ $title ?? 'Page Title' }} - {{ config('app.name') }}</h1>
+        <h1 class="text-2xl font-bold tracking-tight text-gray-950 dark:text-white sm:text-3xl">{{ $title ?? __('presentation.page_title') }} - {{ config('app.name') }}</h1>
     </div>
 
     <div class="flex items-center shrink-0 gap-4">
@@ -28,7 +28,7 @@
                 x-on:click="theme = 'light'"
                 x-bind:class="{ 'bg-white dark:bg-gray-900 shadow-sm': theme === 'light' }"
                 class="p-2 rounded-md transition-all"
-                aria-label="Light mode"
+                aria-label="{{ __('presentation.light_mode') }}"
             >
                 <x-tabler-sun class="size-4" />
             </button>
@@ -38,7 +38,7 @@
                 x-on:click="theme = 'dark'"
                 x-bind:class="{ 'bg-white dark:bg-gray-900 shadow-sm': theme === 'dark' }"
                 class="p-2 rounded-md transition-all"
-                aria-label="Dark mode"
+                aria-label="{{ __('presentation.dark_mode') }}"
             >
                 <x-tabler-moon class="size-4" />
             </button>
@@ -48,7 +48,7 @@
                 x-on:click="theme = 'system'"
                 x-bind:class="{ 'bg-white dark:bg-gray-900 shadow-sm': theme === 'system' }"
                 class="p-2 rounded-md transition-all"
-                aria-label="System theme"
+                aria-label="{{ __('presentation.system_theme') }}"
             >
                 <x-tabler-device-desktop class="size-4" />
             </button>

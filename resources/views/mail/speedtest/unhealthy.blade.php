@@ -1,10 +1,10 @@
 <x-mail::message>
-# Speedtest Threshold Breached - #{{ $id }}
+# {{ __('presentation.threshold_heading') }} - #{{ $id }}
 
-A new speedtest was completed using **{{ $service }}** on **{{ $isp }}** but a threshold was breached.
+{{ __('presentation.threshold_intro', ['service' => $service, 'isp' => $isp]) }}
 
 <x-mail::table>
-| **Metric** | **Type** | **Threshold Value** | **Result Value** | **Status** |
+| **{{ __('presentation.metric') }}** | **{{ __('presentation.type') }}** | **{{ __('presentation.threshold_value') }}** | **{{ __('presentation.result_value') }}** | **{{ __('general.status') }}** |
 |:-----------|:---------|:--------------------|:-----------------|:---------:|
 @foreach ($benchmarks as $benchmark)
 | {{ $benchmark['metric'] }} | {{ $benchmark['type'] }} | {{ $benchmark['threshold_value'] }} | {{ $benchmark['result_value'] }} | {{ $benchmark['passed'] ? '✅' : '❌' }} |

@@ -1,3 +1,3 @@
 <x-mail::message>
-This is just a test of the email notification system.
+{{ __('presentation.mail_test') }}
 </x-mail::message>

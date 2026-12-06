@@ -1,32 +1,32 @@
 <x-mail::message>
-# Speedtest Completed - #{{ $id }}
+# {{ __('presentation.completed_heading') }} - #{{ $id }}
 
-A new speedtest was completed using **{{ $service }}**.
+{{ __('presentation.completed_intro', ['service' => $service]) }}
 
 <x-mail::table>
-| **Metric**  | **Value**                  |
+| {{ __('presentation.metric') }}  | {{ __('presentation.value') }}                  |
 |:------------|---------------------------:|
-| Server name | {{ $serverName }}          |
-| Server ID   | {{ $serverId }}            |
-| ISP         | {{ $isp }}                 |
-| Ping        | {{ $ping }}                |
-| Download    | {{ $download }}            |
-| Upload      | {{ $upload }}              |
+| {{ __('results.server_name') }} | {{ $serverName }}          |
+| {{ __('results.server_id') }}   | {{ $serverId }}            |
+| {{ __('results.isp') }}         | {{ $isp }}                 |
+| {{ __('general.ping') }}        | {{ $ping }}                |
+| {{ __('general.download') }}    | {{ $download }}            |
+| {{ __('general.upload') }}      | {{ $upload }}              |
 @filled($packetLoss)
-| Packet Loss | {{ $packetLoss }} **%**    |
+| {{ __('results.packet_loss') }} | {{ $packetLoss }} **%**    |
 @endfilled
 
 
 </x-mail::table>
 
 <x-mail::button :url="$url">
-View Results
+{{ __('presentation.view_results') }}
 </x-mail::button>
 
 <x-mail::button :url="$speedtest_url">
-View Results on Ookla
+{{ __('presentation.view_ookla') }}
 </x-mail::button>
 
-Thanks,<br>
+{{ __('presentation.thanks') }}<br>
 {{ config('app.name') }}
 </x-mail::message>

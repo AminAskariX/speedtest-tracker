@@ -9,7 +9,7 @@
                             {{ __('general.last_results') }}
                         </h2>
 
-                        <p class="mt-1 text-sm font-medium text-zinc-600 dark:text-zinc-400">{{ $this->latestResult->created_at->timezone(config('app.display_timezone'))->format(config('app.datetime_format')) }}</p>
+                        <p class="mt-1 text-sm font-medium text-zinc-600 dark:text-zinc-400">{{ \App\Helpers\PersianDate::format($this->latestResult->created_at, app()->getLocale(), config('app.display_timezone'), config('app.datetime_format')) }}</p>
                     </div>
 
                     @auth
@@ -40,7 +40,7 @@
                             'inline-flex items-center gap-x-1 text-xs font-medium underline decoration-dotted decoration-1 decoration-zinc-500 underline-offset-4',
                             'text-green-500 dark:text-green-400' => $downloadBenchmarkPassed,
                             'text-amber-500 dark:text-amber-400' => ! $downloadBenchmarkPassed,
-                        ]) title="Benchmark {{ $downloadBenchmarkPassed ? 'passed' : 'failed' }}">
+                        ]) title="{{ __($downloadBenchmarkPassed ? 'presentation.benchmark_passed' : 'presentation.benchmark_failed') }}">
                             @if ($downloadBenchmarkPassed)
                                 <x-tabler-circle-check class="size-4" />
                             @else
@@ -79,7 +79,7 @@
                             'inline-flex items-center gap-x-1 text-xs font-medium underline decoration-dotted decoration-1 decoration-zinc-500 underline-offset-4',
                             'text-green-500 dark:text-green-400' => $uploadBenchmarkPassed,
                             'text-amber-500 dark:text-amber-400' => ! $uploadBenchmarkPassed,
-                        ]) title="Benchmark {{ $uploadBenchmarkPassed ? 'passed' : 'failed' }}">
+                        ]) title="{{ __($uploadBenchmarkPassed ? 'presentation.benchmark_passed' : 'presentation.benchmark_failed') }}">
                             @if ($uploadBenchmarkPassed)
                                 <x-tabler-circle-check class="size-4" />
                             @else
@@ -118,7 +118,7 @@
                             'inline-flex items-center gap-x-1 text-xs font-medium underline decoration-dotted decoration-1 decoration-zinc-500 underline-offset-4',
                             'text-green-500 dark:text-green-400' => $pingBenchmarkPassed,
                             'text-amber-500 dark:text-amber-400' => ! $pingBenchmarkPassed,
-                        ]) title="Benchmark {{ $pingBenchmarkPassed ? 'passed' : 'failed' }}">
+                        ]) title="{{ __($pingBenchmarkPassed ? 'presentation.benchmark_passed' : 'presentation.benchmark_failed') }}">
                             @if ($pingBenchmarkPassed)
                                 <x-tabler-circle-check class="size-4" />
                             @else

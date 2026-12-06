@@ -1,15 +1,15 @@
-A new speedtest on **{{ config('app.name') }}** was completed using **{{ $service }}**.
+{{ __('presentation.completed_app', ['app' => config('app.name'), 'service' => $service]) }}
 
-### Results
-- **Server:** {{ $serverName }} (ID: {{ $serverId }})
-- **ISP:** {{ $isp }}
-- **Ping:** {{ $ping }}
-- **Download:** {{ $download }}
-- **Upload:** {{ $upload }}
+### {{ __('general.results') }}
+- **{{ __('general.server') }}:** {{ $serverName }} ({{ __('general.id') }}: {{ $serverId }})
+- **{{ __('results.isp') }}:** {{ $isp }}
+- **{{ __('general.ping') }}:** {{ $ping }}
+- **{{ __('general.download') }}:** {{ $download }}
+- **{{ __('general.upload') }}:** {{ $upload }}
 @filled($packetLoss)
-- **Packet Loss:** {{ $packetLoss }}%
+- **{{ __('results.packet_loss') }}:** {{ $packetLoss }}%
 @endfilled
 
-### Links
-- [View Ookla Results]({{ $speedtest_url }})
-- [View Dashboard]({{ $url }})
+### {{ __('general.links') }}
+- [{{ __('presentation.view_ookla') }}]({{ $speedtest_url }})
+- [{{ __('presentation.view_dashboard') }}]({{ $url }})

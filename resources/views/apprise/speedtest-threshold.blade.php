@@ -1,12 +1,12 @@
-A new speedtest on **{{ config('app.name') }}** was completed using **{{ $service }}** on **{{ $isp }}** but a threshold was breached
-### Failed Metrics
+{{ __('presentation.threshold_app', ['app' => config('app.name'), 'service' => $service, 'isp' => $isp]) }}
+### {{ __('presentation.failed_metrics') }}
 @foreach ($metrics as $item)
 - **{{ $item['name'] }}**
-  - **Threshold:** {{ $item['threshold'] }} | **Actual:** {{ $item['value'] }}
+  - **{{ __('presentation.threshold') }}:** {{ $item['threshold'] }} | **{{ __('presentation.actual') }}:** {{ $item['value'] }}
 @endforeach
-### Server Information
-- **Server:** {{ $serverName }} (ID: {{ $serverId }})
-- **ISP:** {{ $isp }}
-### Links
-- [View Ookla Results]({{ $speedtest_url }})
-- [View Dashboard]({{ $url }})
+### {{ __('presentation.server_information') }}
+- **{{ __('general.server') }}:** {{ $serverName }} ({{ __('general.id') }}: {{ $serverId }})
+- **{{ __('results.isp') }}:** {{ $isp }}
+### {{ __('general.links') }}
+- [{{ __('presentation.view_ookla') }}]({{ $speedtest_url }})
+- [{{ __('presentation.view_dashboard') }}]({{ $url }})
