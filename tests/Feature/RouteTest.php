@@ -49,6 +49,40 @@ describe('page', function () {
             ->assertSee('Getting Started');
     });
 
+    test('renders Persian onboarding with RTL document direction', function () {
+        app()->setLocale('fa');
+
+        $this->get('/getting-started')
+            ->assertOk()
+            ->assertSee('lang="fa"', false)
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('شروع کار')
+            ->assertSee('پنل مدیریت');
+    });
+
+    test('renders Persian Apprise results without changing technical values', function () {
+        app()->setLocale('fa');
+
+        $content = view('apprise.speedtest-completed', [
+            'service' => 'Ookla',
+            'serverName' => 'Example',
+            'serverId' => 123,
+            'isp' => 'Example ISP',
+            'ping' => '12 ms',
+            'download' => '100 Mbps',
+            'upload' => '20 Mbps',
+            'packetLoss' => 0,
+            'speedtest_url' => 'https://example.com/result',
+            'url' => 'https://example.com/dashboard',
+        ])->render();
+
+        expect($content)
+            ->toContain('تست سرعت جدیدی')
+            ->toContain('دانلود')
+            ->toContain('100 Mbps')
+            ->toContain('https://example.com/result');
+    });
+
     test('can render "admin" route when authenticated', function () {
         $this->actingAs(User::factory()->create());
 
