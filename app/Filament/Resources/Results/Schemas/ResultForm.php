@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Results\Schemas;
 
 use App\Helpers\Number;
+use App\Helpers\PersianDate;
 use App\Models\Result;
 use Carbon\Carbon;
 use Filament\Forms\Components\Checkbox;
@@ -30,9 +31,12 @@ class ResultForm
                                 TextInput::make('created_at')
                                     ->label(__('general.created_at'))
                                     ->afterStateHydrated(function (TextInput $component, $state) {
-                                        $component->state(Carbon::parse($state)
-                                            ->timezone(config('app.display_timezone'))
-                                            ->format(config('app.datetime_format')));
+                                        $component->state(blank($state) ? null : PersianDate::format(
+                                            Carbon::parse($state),
+                                            app()->getLocale(),
+                                            config('app.display_timezone'),
+                                            config('app.datetime_format'),
+                                        ));
                                     }),
                                 TextInput::make('download')
                                     ->label(__('general.download'))

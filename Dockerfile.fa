@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1
+# Community build from this checkout; retain LinuxServer's runtime and s6 services.
+ARG BASE_IMAGE=lscr.io/linuxserver/speedtest-tracker:v1.15.3-ls186
+FROM ${BASE_IMAGE} AS php-build
+USER root
+WORKDIR /build
+ENV COMPOSER_ALLOW_SUPERUSER=1
+COPY composer.json composer.lock ./
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev --no-scripts
+COPY artisan package.json package-lock.json vite.config.js LICENSE.md ./
+COPY app ./app
+COPY bootstrap ./bootstrap
+COPY config ./config
+COPY database ./database
+COPY lang ./lang
+COPY public ./public
+COPY resources ./resources
+COPY routes ./routes
+COPY scripts ./scripts
+COPY storage ./storage
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
+
+FROM node:24-alpine AS assets
+WORKDIR /build
+COPY --from=php-build /build /build
+RUN npm ci --no-audit && npm run build
+
+FROM ${BASE_IMAGE}
+USER root
+LABEL org.opencontainers.image.title="Speedtest Tracker Persian community edition" \
+      org.opencontainers.image.source="https://github.com/AminAskariX/speedtest-tracker" \
+      org.opencontainers.image.description="Community Persian beta; based on Speedtest Tracker and LinuxServer.io runtime"
+RUN rm -rf /app/www && mkdir -p /app/www
+COPY --from=php-build /build /app/www
+COPY --from=assets /build/public/build /app/www/public/build
+RUN chown -R abc:abc /app/www
+ENV APP_LOCALE=fa APP_FALLBACK_LOCALE=en DISPLAY_TIMEZONE=Asia/Tehran APP_DEBUG=false APP_ENV=production
+WORKDIR /app/www

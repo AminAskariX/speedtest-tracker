@@ -60,6 +60,29 @@ describe('page', function () {
             ->assertSee('پنل مدیریت');
     });
 
+    test('switches display locale in the session and restores the server default', function () {
+        app()->setLocale('en');
+
+        $this->post('/display-language', ['locale' => 'fa', 'destination' => 'getting-started'])
+            ->assertRedirect('/getting-started')
+            ->assertSessionHas('display_locale', 'fa');
+
+        $this->get('/getting-started')->assertOk()->assertSee('dir="rtl"', false)->assertSee('شروع کار');
+        expect(app()->getLocale())->toBe('en');
+
+        $this->post('/display-language', ['locale' => 'default', 'destination' => 'getting-started'])
+            ->assertRedirect('/getting-started')
+            ->assertSessionMissing('display_locale');
+
+        $this->get('/getting-started')->assertOk()->assertSee('Getting Started');
+    });
+
+    test('rejects invalid language choices and external redirect targets', function () {
+        $this->postJson('/display-language', ['locale' => 'xx', 'destination' => 'https://example.com'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['locale', 'destination']);
+    });
+
     test('renders Persian Apprise results without changing technical values', function () {
         app()->setLocale('fa');
 

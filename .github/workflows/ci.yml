@@ -82,3 +82,83 @@ jobs:
         run: php artisan test
         env:
           DB_CONNECTION: sqlite
+
+  localized-container:
+    name: Persian Docker and browser smoke
+    if: github.repository == 'AminAskariX/speedtest-tracker' && github.ref == 'refs/heads/fa-ir'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Persian image
+        run: docker build -f Dockerfile.fa -t speedtest-tracker-fa:ci .
+      - name: Start isolated application
+        run: |
+          set -euo pipefail
+          key="base64:$(openssl rand -base64 32)"
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$key"
+          echo "::add-mask::$password"
+          echo "SMOKE_PASSWORD=$password" >> "$GITHUB_ENV"
+          docker run -d --name speedtest-fa -p 127.0.0.1:18080:80 \
+            -e APP_KEY="$key" -e APP_LOCALE=fa -e APP_FALLBACK_LOCALE=en \
+            -e APP_URL=http://127.0.0.1:18080 -e DB_CONNECTION=sqlite \
+            -e SPEEDTEST_SCHEDULE=false -e PUID=1000 -e PGID=1000 \
+            speedtest-tracker-fa:ci
+          ready=false
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:18080/getting-started >/dev/null; then ready=true; break; fi
+            sleep 2
+          done
+          test "$ready" = true
+          docker exec --user abc speedtest-fa php /app/www/scripts/check-persian-locale.php
+          docker exec --user abc -e SMOKE_PASSWORD="$password" speedtest-fa php -r 'require "/app/www/vendor/autoload.php"; $app = require "/app/www/bootstrap/app.php"; $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap(); \App\Models\User::updateOrCreate(["email" => "persian-smoke@example.invalid"], ["name" => "Browser Smoke", "password" => getenv("SMOKE_PASSWORD"), "role" => \App\Enums\UserRole::Admin]);'
+      - name: Install browser test runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/fa-browser"
+          npm install --prefix "$RUNNER_TEMP/fa-browser" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/fa-browser/node_modules/.bin/playwright" install --with-deps chromium
+          cp scripts/smoke-persian-browser.mjs "$RUNNER_TEMP/fa-browser/"
+      - name: Verify Persian and English in Chromium
+        env:
+          SMOKE_URL: http://127.0.0.1:18080
+          SMOKE_SCREENSHOTS: ${{ runner.temp }}/fa-screenshots
+        run: node "$RUNNER_TEMP/fa-browser/smoke-persian-browser.mjs"
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: persian-browser-screenshots
+          path: ${{ runner.temp }}/fa-screenshots
+          if-no-files-found: ignore
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs --tail 100 speedtest-fa || true
+      - name: Remove isolated container
+        if: always()
+        run: docker rm -fv speedtest-fa || true
+
+  publish-persian-preview:
+    name: Publish Persian source prerelease
+    needs: [ci, localized-container]
+    if: github.repository == 'AminAskariX/speedtest-tracker' && github.ref == 'refs/heads/fa-ir' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create immutable preview tag and release if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.15.3-fa.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Preview already published; no changes made."
+          else
+            gh release create v1.15.3-fa.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --prerelease --title "Speedtest Tracker فارسی | v1.15.3-fa.1" --notes-file RELEASE_FA.md
+          fi
