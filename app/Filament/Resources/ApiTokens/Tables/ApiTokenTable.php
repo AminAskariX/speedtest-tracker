@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ApiTokens\Tables;
 
+use App\Helpers\PersianDate;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -31,6 +32,7 @@ class ApiTokenTable
                     ->label(__('general.created_at'))
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->toggleable(isToggledHiddenByDefault: false)
                     ->sortable()
                     ->alignEnd(),
@@ -38,6 +40,7 @@ class ApiTokenTable
                     ->label(__('api_tokens.last_used_at'))
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->sortable()
                     ->alignEnd(),
@@ -45,6 +48,7 @@ class ApiTokenTable
                     ->label(__('api_tokens.expires_at'))
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->toggleable(isToggledHiddenByDefault: false)
                     ->sortable()
                     ->alignEnd(),

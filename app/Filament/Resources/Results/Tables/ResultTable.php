@@ -6,6 +6,7 @@ use App\Enums\ResultStatus;
 use App\Filament\Exports\ResultExporter;
 use App\Filament\Tables\Columns\ResultServerColumn;
 use App\Helpers\Number;
+use App\Helpers\PersianDate;
 use App\Models\Result;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -122,6 +123,7 @@ class ResultTable
                     ->label(__('general.created_at'))
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->toggleable(isToggledHiddenByDefault: false)
                     ->sortable(),
             ])

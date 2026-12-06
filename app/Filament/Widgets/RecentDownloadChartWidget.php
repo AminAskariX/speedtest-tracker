@@ -6,6 +6,7 @@ use App\Enums\ResultStatus;
 use App\Filament\Widgets\Concerns\HasChartFilters;
 use App\Helpers\Average;
 use App\Helpers\Number;
+use App\Helpers\PersianDate;
 use App\Models\Result;
 use Filament\Widgets\ChartWidget;
 
@@ -74,7 +75,7 @@ class RecentDownloadChartWidget extends ChartWidget
                     'pointRadius' => 0,
                 ],
             ],
-            'labels' => $results->map(fn ($item) => $item->created_at->timezone(config('app.display_timezone'))->format(config('app.chart_datetime_format'))),
+            'labels' => $results->map(fn ($item) => PersianDate::format($item->created_at, app()->getLocale(), config('app.display_timezone'), config('app.chart_datetime_format'), compact: true)),
         ];
     }
 

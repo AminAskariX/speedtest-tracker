@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Enums\UserRole;
+use App\Helpers\PersianDate;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -37,6 +38,7 @@ class UserTable
                     ->alignEnd()
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('updated_at')
@@ -44,6 +46,7 @@ class UserTable
                     ->alignEnd()
                     ->dateTime(config('app.datetime_format'))
                     ->timezone(config('app.display_timezone'))
+                    ->when(app()->isLocale('fa') && class_exists(\IntlDateFormatter::class), fn (TextColumn $column) => $column->formatStateUsing(fn ($state): ?string => PersianDate::forTable($state)))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
