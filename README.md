@@ -1,30 +1,74 @@
-# 🐇 Speedtest Tracker
+<div align="center">
 
-Speedtest Tracker is a self-hosted application that monitors the performance and uptime of your internet connection.
+# 🐇 Speedtest Tracker فارسی
 
-![Dashboard](.github/screenshots/dashboard.png)
+**کیفیت اینترنت خود را در طول زمان بسنجید؛ نه فقط با یک تست لحظه‌ای.**
 
-## Features
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+![Language](https://img.shields.io/badge/Language-fa-0F766E)
+![Calendar](https://img.shields.io/badge/Calendar-Solar%20Hijri-0F766E)
+![Status](https://img.shields.io/badge/Status-Beta-EA580C)
 
-- **Automated Tests**: Schedule regular speed tests to monitor your internet connection's performance over time.
-- **Detailed Metrics**: Capture download and upload speeds, ping, packet loss and more.
-- **Historical Data**: View historical data and trends to identify patterns and issues with your internet connection.
-- **Notifications**: Receive notifications when your internet performance drops below a certain threshold.
-- **Multi-Language Support**: Available in multiple languages with community translations via [Crowdin](https://crowdin.com/project/speedtest-tracker).
+[English](README_EN.md) · [پروژه اصلی](https://github.com/alexjustesen/speedtest-tracker)
 
-## Getting Started
+![نمای داشبورد پروژه اصلی](.github/screenshots/dashboard.png)
 
-Speedtest Tracker is containerized so you can run it anywhere you run your containers. The image is built by LinuxServer.io, build information can be found [here](https://fleet.linuxserver.io/image?name=linuxserver/speedtest-tracker).
+</div>
 
-- [Installation](https://docs.speedtest-tracker.dev/getting-started/installation) guide will get you up and running and includes steps for deploying the Docker image or to NAS platforms like Synology and Unraid.
-- [Configurations](https://docs.speedtest-tracker.dev/getting-started/environment-variables) are used to tailor Speedtest Tracker to your needs.
-- [Notifications](https://docs.speedtest-tracker.dev/settings/notifications) channels alert you when issues happen.
-- [Frequently Asked Questions](https://docs.speedtest-tracker.dev/help/faqs) are common questions that can help you resolve issues.
+## 👋 معرفی
 
-## Translations
+نسخه فارسی جامعه‌محور Speedtest Tracker، ابزار متن‌باز و قابل میزبانی شخصی برای ثبت و تحلیل کیفیت اینترنت با سرویس Ookla است. داده‌ها و منطق اصلی اندازه‌گیری بدون تغییر حفظ شده‌اند.
 
-Speedtest Tracker supports multiple languages thanks to our community translators!
+> [!NOTE]
+> نسخه فعلی Beta است؛ تمام ۳۴۸ مقدار در ۱۵ فایل زبان اختصاصی برنامه ترجمه شده‌اند. این عدد شامل متن‌های داخلی وابستگی‌ها، اعلان‌های سخت‌کدشده یا کل رابط Filament نیست. بازبینی انسانی و آزمون بصری هنوز لازم است.
 
-**Request a new language**: Visit our [Crowdin project](https://crowdin.com/project/speedtest-tracker) and request a new language directly in crowdin.
+## 🚀 امکانات
 
-**Help translate**: Join our [Crowdin project](https://crowdin.com/project/speedtest-tracker) to contribute translations in your language. All translation levels are welcome!
+| ابزار | کاربرد |
+| --- | --- |
+| ⚡ تست خودکار | اندازه‌گیری دوره‌ای دانلود، آپلود، پینگ و افت بسته |
+| 📈 نمودار و تاریخچه | بررسی تغییر کیفیت اتصال در بازه‌های زمانی |
+| 🔔 اعلان | اطلاع‌رسانی افت کیفیت بر اساس آستانه‌های تعیین‌شده |
+| 📊 داده و گزارش | خروجی نتایج و یکپارچه‌سازی InfluxDB و Prometheus |
+| 🔐 مدیریت | حساب‌ها، توکن API و تنظیمات آزمون |
+| 🇮🇷 فارسی | رابط فارسی با fallback انگلیسی، RTL اولیه و نمایش شمسی در بخش‌های تحت پوشش |
+
+## 🛠️ نصب و فعال‌سازی فارسی
+
+```bash
+git clone --branch fa-ir --single-branch https://github.com/AminAskariX/speedtest-tracker.git
+cd speedtest-tracker
+```
+
+این شاخه سورس فارسی است. برای نصب توسعه طبق [راهنمای رسمی](https://docs.speedtest-tracker.dev/getting-started/installation) و فایل‌های پیکربندی همین checkout عمل کنید. در محیط آزمایشی یا نصب جدید، متغیرهای محیطی را تنظیم کنید:
+
+```dotenv
+APP_LOCALE=fa
+APP_FALLBACK_LOCALE=en
+DISPLAY_TIMEZONE=Asia/Tehran
+```
+
+پس از تغییر تنظیمات، کش پیکربندی Laravel را با `php artisan config:clear` پاک کنید. تصویر Docker رسمی حاوی تغییرات Fork نیست؛ برای استقرار نسخه فارسی به ساخت تصویر اختصاصی از سورس نیاز است. منطقه زمانی نمایش با زمان‌بندی واقعی آزمون‌ها یکسان فرض نشود؛ تنظیم Cron و زمان‌بندی را مستقل بررسی کنید.
+
+## 📅 تقویم شمسی و RTL
+
+بسته زبان با کد استاندارد `fa` فعال می‌شود تا از زبان و جهت راست‌چین داخلی Filament هم استفاده کند. در بخش‌های مشخص‌شده در راهنمای فارسی، تاریخ با PHP Intl و تقویم Persian در لایه نمایش تبدیل می‌شود. نصب PHP با افزونه `intl` لازم است؛ در نبود آن نمایش به فرمت اصلی بازمی‌گردد. ورودی‌های تاریخ، زمان‌بندی، API و ذخیره‌سازی میلادی/ISO باقی می‌مانند.
+
+[راهنمای فارسی کار با ابزارها](GUIDE_FA.md) · [تاریخچه تغییرات فارسی](CHANGELOG_FA.md)
+
+## 🧪 کیفیت و مشارکت
+
+```bash
+php scripts/check-persian-locale.php
+php artisan test
+```
+
+آزمون اختصاصی فهرست فایل‌ها، ساختار کلیدها و placeholderهای Laravel را با انگلیسی مقایسه می‌کند. تست برنامه و مرورگر نیز برای انتشار پایدار ضروری است.
+
+## 📚 منابع و حقوق نشر
+
+[مستندات رسمی](https://docs.speedtest-tracker.dev) · [راهنمای نصب](https://docs.speedtest-tracker.dev/getting-started/installation) · [Crowdin](https://crowdin.com/project/speedtest-tracker)
+
+نسخه فارسی مستقل است؛ ترجمه رسمی در Crowdin مستلزم هماهنگی و بازبینی انسانی طبق فرایند پروژه اصلی است. مجوز MIT و حقوق نگهدارندگان محفوظ است.
+
+**فارسی‌سازی و توسعه نسخه فارسی: م. امین عسکری | [AminAskariX.ir](https://aminaskarix.ir)**

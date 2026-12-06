@@ -6,6 +6,7 @@ on:
 
 jobs:
   trigger-docker-build:
+    if: github.repository == 'alexjustesen/speedtest-tracker'
     runs-on: ubuntu-24.04
 
     steps:
