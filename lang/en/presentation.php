@@ -38,4 +38,17 @@ return [
     'threshold_intro' => 'A new speedtest was completed using :service on :isp but a threshold was breached.',
     'completed_app' => 'A new speedtest on :app was completed using :service.',
     'threshold_app' => 'A new speedtest on :app was completed using :service on :isp but a threshold was breached.',
+
+    'language' => 'Language',
+    'language_default' => 'Server default',
+    'apprise_test_title' => 'Test Notification',
+    'apprise_test_intro' => '👋 This is a test notification from :app.',
+    'apprise_test_success' => 'If you\'re seeing this, your Apprise notification channel is configured correctly!',
+    'apprise_urls_required' => 'You need to add Apprise channel URLs!',
+    'apprise_server_missing' => 'Apprise Server URL is not configured',
+    'apprise_server_help' => 'Please configure the Apprise Server URL in the settings above.',
+    'apprise_send_failed' => 'Failed to send Apprise test notification',
+    'apprise_sent' => 'Test Apprise notification sent.',
+    'test_mail_subject' => 'Test mail',
+    'telegram_test' => '👋 Testing the Telegram notification channel.',
 ];

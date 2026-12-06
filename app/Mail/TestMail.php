@@ -19,7 +19,7 @@ class TestMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Test mail',
+            subject: __('presentation.test_mail_subject'),
         );
     }
 

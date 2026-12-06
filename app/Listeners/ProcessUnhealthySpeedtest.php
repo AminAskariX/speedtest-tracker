@@ -95,7 +95,7 @@ class ProcessUnhealthySpeedtest
             'url' => url('/admin/results'),
         ])->render();
 
-        $title = 'Speedtest Threshold Breach – #'.$result->id;
+        $title = __('presentation.threshold_heading').' – #'.$result->id;
 
         // Send notification to each configured channel URL
         foreach ($this->notificationSettings->apprise_channel_urls as $row) {

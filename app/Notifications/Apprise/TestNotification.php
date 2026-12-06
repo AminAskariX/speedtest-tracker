@@ -35,12 +35,12 @@ class TestNotification extends Notification implements ShouldQueue
      */
     public function toApprise(object $notifiable): AppriseMessage
     {
-        $body = '👋 This is a test notification from **'.config('app.name')."**.\n\n";
-        $body .= "If you're seeing this, your Apprise notification channel is configured correctly!\n\n";
+        $body = __('presentation.apprise_test_intro', ['app' => config('app.name')])."\n\n";
+        $body .= __('presentation.apprise_test_success')."\n\n";
 
         return AppriseMessage::create()
             ->urls($notifiable->routes['apprise_urls'])
-            ->title('Test Notification')
+            ->title(__('presentation.apprise_test_title'))
             ->body($body)
             ->type('info')
             ->format('markdown');

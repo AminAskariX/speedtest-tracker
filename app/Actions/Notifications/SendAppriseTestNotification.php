@@ -17,7 +17,7 @@ class SendAppriseTestNotification
     {
         if (! count($channel_urls)) {
             Notification::make()
-                ->title('You need to add Apprise channel URLs!')
+                ->title(__('presentation.apprise_urls_required'))
                 ->warning()
                 ->send();
 
@@ -29,8 +29,8 @@ class SendAppriseTestNotification
 
         if (empty($appriseUrl)) {
             Notification::make()
-                ->title('Apprise Server URL is not configured')
-                ->body('Please configure the Apprise Server URL in the settings above.')
+                ->title(__('presentation.apprise_server_missing'))
+                ->body(__('presentation.apprise_server_help'))
                 ->danger()
                 ->send();
 
@@ -53,7 +53,7 @@ class SendAppriseTestNotification
             $errorMessage = $this->cleanErrorMessage($e);
 
             Notification::make()
-                ->title('Failed to send Apprise test notification')
+                ->title(__('presentation.apprise_send_failed'))
                 ->body($errorMessage)
                 ->danger()
                 ->send();
@@ -62,7 +62,7 @@ class SendAppriseTestNotification
         }
 
         Notification::make()
-            ->title('Test Apprise notification sent.')
+            ->title(__('presentation.apprise_sent'))
             ->success()
             ->send();
     }

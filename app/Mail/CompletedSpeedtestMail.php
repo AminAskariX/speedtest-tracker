@@ -31,7 +31,7 @@ class CompletedSpeedtestMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Speedtest Completed - #'.$this->result->id,
+            subject: __('presentation.completed_heading').' - #'.$this->result->id,
         );
     }
 

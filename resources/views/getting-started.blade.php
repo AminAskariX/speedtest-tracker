@@ -30,6 +30,7 @@
         <main class="flex flex-col justify-center min-h-full p-4 space-y-4 sm:mx-auto sm:p-6 lg:p-8 sm:max-w-3xl sm:space-y-8">
             <header>
                 <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ __('presentation.getting_started') }} - {{ config('app.name') }}</h1>
+                @include('layouts.partials.language', ['destination' => 'getting-started'])
             </header>
 
             <div>

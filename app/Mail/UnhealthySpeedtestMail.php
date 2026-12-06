@@ -28,7 +28,7 @@ class UnhealthySpeedtestMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Speedtest Threshold Breached - #'.$this->result->id,
+            subject: __('presentation.threshold_heading').' - #'.$this->result->id,
         );
     }
 

@@ -28,6 +28,10 @@ return Application::configure(basePath: dirname(__DIR__))
             App\Http\Middleware\AllowedIpAddressesMiddleware::class,
         ]);
 
+        $middleware->appendToGroup('web', [
+            App\Http\Middleware\SetDisplayLocale::class,
+        ]);
+
         $middleware->redirectGuestsTo(fn () => route('filament.admin.auth.login'));
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 

@@ -27,7 +27,7 @@ class FilamentServiceProvider extends ServiceProvider
     {
         FilamentView::registerRenderHook(
             PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-            fn (): string => Blade::render("@livewire('topbar.actions')"),
+            fn (): string => Blade::render("@include('layouts.partials.language', ['destination' => 'admin']) @livewire('topbar.actions')"),
         );
 
         Notifications::alignment(Alignment::End);

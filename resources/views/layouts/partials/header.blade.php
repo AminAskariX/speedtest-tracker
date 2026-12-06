@@ -3,7 +3,8 @@
         <h1 class="text-2xl font-bold tracking-tight text-gray-950 dark:text-white sm:text-3xl">{{ $title ?? __('presentation.page_title') }} - {{ config('app.name') }}</h1>
     </div>
 
-    <div class="flex items-center shrink-0 gap-4">
+    <div class="flex flex-wrap items-center shrink-0 gap-4">
+        @include('layouts.partials.language', ['destination' => 'home'])
         <div
             x-data="{ theme: null }"
             x-init="

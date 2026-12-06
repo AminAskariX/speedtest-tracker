@@ -77,7 +77,7 @@ class ProcessCompletedSpeedtest
             'url' => url('/admin/results'),
         ])->render();
 
-        $title = 'Speedtest Completed – #'.$result->id;
+        $title = __('presentation.completed_heading').' – #'.$result->id;
 
         // Send notification to each configured channel URL
         foreach ($this->notificationSettings->apprise_channel_urls as $row) {

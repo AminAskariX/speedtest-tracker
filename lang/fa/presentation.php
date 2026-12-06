@@ -38,4 +38,17 @@ return [
     'threshold_intro' => 'تست سرعت جدیدی با سرویس :service در شبکه :isp تکمیل شد، اما نتیجه از آستانه تعیین‌شده عبور کرد.',
     'completed_app' => 'تست سرعت جدیدی در :app با سرویس :service تکمیل شد.',
     'threshold_app' => 'تست سرعت جدیدی در :app با سرویس :service در شبکه :isp تکمیل شد، اما نتیجه از آستانه تعیین‌شده عبور کرد.',
+
+    'language' => 'زبان',
+    'language_default' => 'پیش‌فرض سرور',
+    'apprise_test_title' => 'اعلان آزمایشی',
+    'apprise_test_intro' => '👋 این یک اعلان آزمایشی از :app است.',
+    'apprise_test_success' => 'اگر این پیام را می‌بینید، کانال اعلان Apprise شما درست تنظیم شده است!',
+    'apprise_urls_required' => 'نشانی کانال‌های Apprise را اضافه کنید!',
+    'apprise_server_missing' => 'نشانی سرور Apprise تنظیم نشده است.',
+    'apprise_server_help' => 'نشانی سرور Apprise را در تنظیمات بالا وارد کنید.',
+    'apprise_send_failed' => 'ارسال اعلان آزمایشی Apprise ناموفق بود.',
+    'apprise_sent' => 'اعلان آزمایشی Apprise ارسال شد.',
+    'test_mail_subject' => 'ایمیل آزمایشی',
+    'telegram_test' => '👋 آزمون کانال اعلان تلگرام.',
 ];
